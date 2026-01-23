@@ -1,5 +1,6 @@
-package com.saga.inventory;
+package com.saga.inventory.repo;
 
+import com.saga.inventory.model.InventoryModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

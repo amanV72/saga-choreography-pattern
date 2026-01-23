@@ -1,4 +1,4 @@
-package com.saga.demo;
+package com.saga.payment.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,25 +7,25 @@ import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import tools.jackson.databind.annotation.JsonNaming;
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class OrderModel {
+public class PaymentModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long orderId;
+    private Long id;
 
     private Long userId;
 
-    private String status;
-
     private Long productId;
 
-    private Integer quantity;
-
     private Long totalAmount;
+
+    private Long orderId;
+
+    public PaymentModel(Long userId, Long productId, Long amount, Long orderId) {
+    }
 }

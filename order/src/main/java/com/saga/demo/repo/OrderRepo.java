@@ -1,5 +1,6 @@
-package com.saga.demo;
+package com.saga.demo.repo;
 
+import com.saga.demo.model.OrderModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

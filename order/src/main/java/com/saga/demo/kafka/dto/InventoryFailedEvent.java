@@ -1,4 +1,4 @@
-package com.saga.demo;
+package com.saga.demo.kafka.dto;
 
 public record InventoryFailedEvent(
         Long orderId,

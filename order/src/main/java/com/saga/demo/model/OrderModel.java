@@ -1,4 +1,4 @@
-package com.saga.payment;
+package com.saga.demo.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,18 +12,19 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PaymentModel {
+public class OrderModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long orderId;
 
     private Long userId;
 
+    private String status;
+
     private Long productId;
 
+    private Integer quantity;
+
     private Long totalAmount;
-
-    private Long orderId;
-
 }

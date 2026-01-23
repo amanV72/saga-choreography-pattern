@@ -1,4 +1,4 @@
-package com.saga.inventory;
+package com.saga.demo.kafka;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.context.annotation.Bean;
@@ -7,17 +7,10 @@ import org.springframework.kafka.config.TopicBuilder;
 
 @Configuration
 public class KafkaTopicConfig {
-
     @Bean
-    public NewTopic topicForSuccess(){
-        return TopicBuilder
-                .name("Inventory-success")
+    public NewTopic newTopic(){
+        return TopicBuilder.name("order-created")
                 .partitions(3)
                 .build();
-    }
-
-    @Bean
-    public NewTopic topicForFailure(){
-        return TopicBuilder.name("Inventory-failed").partitions(3).build();
     }
 }
