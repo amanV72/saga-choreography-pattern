@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @Entity
 @Data
 @NoArgsConstructor
-@AllArgsConstructor
 public class PaymentModel {
 
     @Id
@@ -26,6 +25,10 @@ public class PaymentModel {
 
     private Long orderId;
 
-    public PaymentModel(Long userId, Long productId, Long amount, Long orderId) {
+    public PaymentModel(Long userId, Long productId, Long totalAmount, Long orderId) {
+        this.userId = userId;
+        this.productId = productId;
+        this.totalAmount = totalAmount;
+        this.orderId = orderId;
     }
 }

@@ -16,5 +16,6 @@ public class InventoryModel {
 
     private Integer totalQuantity;
     private Integer reservedQuantity;
+    private Integer sold=0;
 
 }

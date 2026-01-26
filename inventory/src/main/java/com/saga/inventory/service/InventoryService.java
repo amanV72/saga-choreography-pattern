@@ -1,20 +1,19 @@
 package com.saga.inventory.service;
 
-import com.saga.inventory.kafka.dto.InventoryRevertedEvent;
-import com.saga.inventory.kafka.dto.PaymentFailedEvent;
+import com.saga.inventory.kafka.dto.*;
 import com.saga.inventory.model.InventoryModel;
 import com.saga.inventory.kafka.KafkaProducer;
-import com.saga.inventory.kafka.dto.InventoryFailedEvent;
-import com.saga.inventory.kafka.dto.OrderCreatedEvent;
 import com.saga.inventory.repo.InventoryRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class InventoryService {
 
     private final InventoryRepo inventoryRepo;
@@ -88,5 +87,27 @@ public class InventoryService {
 
     }
 
+    @Transactional
+    public void finalizeOnPaymentSuccess(PaymentSuccessEvent paymentEvent) {
+        Integer finalizedQuantity = paymentEvent.quantity();
+        Optional<InventoryModel> optionalInventoryModel = inventoryRepo.findById(paymentEvent.productId());
+        if (optionalInventoryModel.isEmpty()) {
+            return;
+        }
+        InventoryModel model = optionalInventoryModel.get();
 
+        Integer reservedQuantity = model.getReservedQuantity();
+        Integer soldQuantity = model.getSold();
+
+        if (reservedQuantity < finalizedQuantity) {
+            // duplicate or invalid event → idempotent ignore
+            return;
+        }
+        model.setReservedQuantity(reservedQuantity - finalizedQuantity);
+
+        model.setSold(soldQuantity + finalizedQuantity);
+        log.info("Quantity is set to sold state");
+        inventoryRepo.save(model);
+
+    }
 }

@@ -1,13 +1,11 @@
 package com.saga.inventory.kafka;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
-import org.springframework.kafka.support.converter.ByteArrayJacksonJsonMessageConverter;
-import org.springframework.kafka.support.converter.JsonMessageConverter;
-import org.springframework.kafka.support.converter.RecordMessageConverter;
-import org.springframework.kafka.support.converter.StringJacksonJsonMessageConverter;
+
 
 @Configuration
 public class KafkaTopicConfig {
@@ -28,5 +26,10 @@ public class KafkaTopicConfig {
     @Bean
     public NewTopic topicForRevert() {
         return TopicBuilder.name("Inventory-reverted").partitions(3).build();
+    }
+
+    @Bean
+    public NewTopic topicForFinalize() {
+        return TopicBuilder.name("Inventory-finalized").partitions(3).build();
     }
 }

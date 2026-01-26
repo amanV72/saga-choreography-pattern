@@ -18,6 +18,7 @@ public class PaymentService {
 
     @Transactional
     public void doPayment(InventorySuccessEvent event) {
+        System.out.println("Inevntory success event is: "+event);
         try {
             Long amount = event.totalAmount();
             Long productId = event.productId();
@@ -38,6 +39,7 @@ public class PaymentService {
                             orderId,
                             newPayment.getId(),
                             userId,
+                            event.quantity(),
                             productId,
                             amount
                     ));
