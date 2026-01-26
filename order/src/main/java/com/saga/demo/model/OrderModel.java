@@ -1,9 +1,6 @@
 package com.saga.demo.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,11 +17,14 @@ public class OrderModel {
 
     private Long userId;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
 
     private Long productId;
 
     private Integer quantity;
 
     private Long totalAmount;
+
+    private String cancelledReason;
 }

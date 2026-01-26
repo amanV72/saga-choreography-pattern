@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.saga.demo.kafka.dto.InventoryFailedEvent;
 import com.saga.demo.kafka.dto.InventoryRevertedEvent;
 import com.saga.demo.kafka.dto.PaymentSuccessEvent;
+import com.saga.demo.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Slf4j
 public class KafkaConsumers {
+    private final OrderService orderService;
     private final ObjectMapper mapper;
 
     @KafkaListener(topics = "Inventory-failed", groupId = "order-service-group")
@@ -21,6 +23,7 @@ public class KafkaConsumers {
         InventoryFailedEvent inventoryFailedEvent = null;
         try {
             inventoryFailedEvent = mapper.readValue(failedMessage, InventoryFailedEvent.class);
+            orderService.cancelOrder(inventoryFailedEvent.orderId(),inventoryFailedEvent.reason());
             log.info("failedInventory :{} with order Id : {}", inventoryFailedEvent.reason(),inventoryFailedEvent.orderId());
         } catch (JsonProcessingException e) {
             log.error("Failed to parse inventory event. Bad JSON: {}", failedMessage, e);
@@ -33,6 +36,7 @@ public class KafkaConsumers {
         InventoryRevertedEvent inventoryRevertedEvent = null;
         try {
             inventoryRevertedEvent = mapper.readValue(event, InventoryRevertedEvent.class);
+            orderService.cancelOrder(inventoryRevertedEvent.orderId(),inventoryRevertedEvent.reason());
             log.info("Inventory reverted: {}", inventoryRevertedEvent.reason());
 
         } catch (JsonProcessingException e) {
@@ -47,6 +51,7 @@ public class KafkaConsumers {
         PaymentSuccessEvent paymentSuccessEvent= null;
         try {
             paymentSuccessEvent = mapper.readValue(event, PaymentSuccessEvent.class);
+            orderService.saveOrder(paymentSuccessEvent.orderId());
             log.info("Payment Successful: {}", paymentSuccessEvent.paymentId());
         } catch (JsonProcessingException e) {
             log.error("Failed to parse Payment success event. Bad JSON: {}", event, e);

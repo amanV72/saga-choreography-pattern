@@ -37,7 +37,7 @@ public class PaymentService {
                     orderId.toString(),
                     new PaymentSuccessEvent(
                             orderId,
-                            newPayment.getId(),
+                            newPayment.getPaymentId(),
                             userId,
                             event.quantity(),
                             productId,
